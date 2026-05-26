@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Secrets (none currently needed for ClaimCompass, but defensive)
+.env
+.env.*
+!.env.example
+
+# Local-only outputs
+uploads/
+*.log
+
+# Render keeps Python cache from interfering across deploys

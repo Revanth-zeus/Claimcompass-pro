@@ -1,0 +1,173 @@
+{
+  "_meta": {
+    "description": "Document arrival timing benchmarks and resolution outcome distributions for ClaimCompass Pro",
+    "data_source": "heuristic_estimates_from_practitioner_input",
+    "note": "These benchmarks represent typical adjuster expectations, NOT published standards. No such standards exist publicly. Replace with real data when available.",
+    "version": "1.0",
+    "last_updated": "2026-04-22"
+  },
+
+  "document_timing": {
+    "police_fire_report": {
+      "expected_by_day": 7,
+      "critical_overdue_day": 14,
+      "cycle_time_impact_per_day_late": 0.5,
+      "note": "Police reports typically available within a week. Delays beyond 14 days may indicate the report wasn't filed or the department is backlogged."
+    },
+    "claimant_statement": {
+      "expected_by_day": 14,
+      "critical_overdue_day": 30,
+      "cycle_time_impact_per_day_late": 0.75
+    },
+    "witness_statements": {
+      "expected_by_day": 14,
+      "critical_overdue_day": 30,
+      "cycle_time_impact_per_day_late": 0.5
+    },
+    "medical_authorization": {
+      "expected_by_day": 14,
+      "critical_overdue_day": 21,
+      "cycle_time_impact_per_day_late": 1.0,
+      "note": "HIPAA authorization is a blocker — without it, medical records cannot be obtained."
+    },
+    "medical_records": {
+      "expected_by_day": 30,
+      "critical_overdue_day": 60,
+      "cycle_time_impact_per_day_late": 1.5,
+      "note": "Medical records are often the longest-lead item. Delays here cascade."
+    },
+    "medical_bills": {
+      "expected_by_day": 30,
+      "critical_overdue_day": 60,
+      "cycle_time_impact_per_day_late": 1.0
+    },
+    "insured_statement": {
+      "expected_by_day": 10,
+      "critical_overdue_day": 21,
+      "cycle_time_impact_per_day_late": 0.5
+    },
+    "photos_of_loss_location": {
+      "expected_by_day": 7,
+      "critical_overdue_day": 14,
+      "cycle_time_impact_per_day_late": 0.3,
+      "note": "Conditions at the loss location change over time. Early photos are critical."
+    },
+    "surveillance_footage": {
+      "expected_by_day": 7,
+      "critical_overdue_day": 14,
+      "cycle_time_impact_per_day_late": 0.3,
+      "note": "Surveillance systems overwrite footage in 7-30 days. Preservation requests must be immediate."
+    },
+    "product_identification": {
+      "expected_by_day": 7,
+      "critical_overdue_day": 14,
+      "cycle_time_impact_per_day_late": 0.5
+    },
+    "product_inspection": {
+      "expected_by_day": 21,
+      "critical_overdue_day": 45,
+      "cycle_time_impact_per_day_late": 1.0
+    },
+    "recall_history": {
+      "expected_by_day": 3,
+      "critical_overdue_day": 7,
+      "cycle_time_impact_per_day_late": 0.2,
+      "note": "CPSC lookup is automated by ClaimCompass — should resolve immediately."
+    },
+    "repair_estimate": {
+      "expected_by_day": 14,
+      "critical_overdue_day": 30,
+      "cycle_time_impact_per_day_late": 0.5
+    },
+    "attorney_letter": {
+      "expected_by_day": null,
+      "critical_overdue_day": null,
+      "cycle_time_impact_per_day_late": 0,
+      "note": "Attorney involvement is not 'expected' — it's a trajectory signal, not an evidence gap."
+    },
+    "settlement_demand": {
+      "expected_by_day": null,
+      "critical_overdue_day": null,
+      "cycle_time_impact_per_day_late": 0
+    }
+  },
+
+  "resolution_distributions": {
+    "by_profile": {
+      "premises_minor_unrepresented": {
+        "settled": 0.75,
+        "litigated": 0.10,
+        "denied": 0.15,
+        "avg_cycle_days": 75,
+        "avg_resolution_amount": 8500
+      },
+      "premises_minor_represented": {
+        "settled": 0.60,
+        "litigated": 0.30,
+        "denied": 0.10,
+        "avg_cycle_days": 120,
+        "avg_resolution_amount": 18000
+      },
+      "premises_moderate_unrepresented": {
+        "settled": 0.70,
+        "litigated": 0.15,
+        "denied": 0.15,
+        "avg_cycle_days": 150,
+        "avg_resolution_amount": 35000
+      },
+      "premises_moderate_represented": {
+        "settled": 0.45,
+        "litigated": 0.45,
+        "denied": 0.10,
+        "avg_cycle_days": 240,
+        "avg_resolution_amount": 85000
+      },
+      "premises_severe_represented": {
+        "settled": 0.35,
+        "litigated": 0.60,
+        "denied": 0.05,
+        "avg_cycle_days": 420,
+        "avg_resolution_amount": 225000
+      },
+      "products_minor_unrepresented": {
+        "settled": 0.70,
+        "litigated": 0.12,
+        "denied": 0.18,
+        "avg_cycle_days": 90,
+        "avg_resolution_amount": 12000
+      },
+      "products_moderate_represented": {
+        "settled": 0.40,
+        "litigated": 0.50,
+        "denied": 0.10,
+        "avg_cycle_days": 300,
+        "avg_resolution_amount": 120000
+      },
+      "products_severe_represented": {
+        "settled": 0.30,
+        "litigated": 0.65,
+        "denied": 0.05,
+        "avg_cycle_days": 540,
+        "avg_resolution_amount": 450000
+      },
+      "products_recalled_any": {
+        "settled": 0.55,
+        "litigated": 0.40,
+        "denied": 0.05,
+        "avg_cycle_days": 360,
+        "avg_resolution_amount": 280000,
+        "note": "Product recall presence tends to accelerate settlements but at higher amounts"
+      }
+    }
+  },
+
+  "cycle_time_estimates": {
+    "by_stage": {
+      "intake_to_investigation": { "typical_days": 3, "range": [1, 14] },
+      "investigation_to_reserve": { "typical_days": 21, "range": [7, 45] },
+      "reserve_to_negotiation": { "typical_days": 30, "range": [14, 90] },
+      "negotiation_to_resolution": { "typical_days": 60, "range": [14, 365] },
+      "litigation_track_to_resolution": { "typical_days": 365, "range": [180, 1095] }
+    }
+  }
+}
